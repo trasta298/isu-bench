@@ -121,12 +121,11 @@ def run(problem_name, agent_name, model, effort, lang, keep=False):
     adapter = agents.AGENTS[agent_name]
     credentials = [c for c in adapter.credentials if os.environ.get(c)]
     auth_store = getattr(adapter, 'auth_store', None)
-    upstream = getattr(adapter, 'upstream', None)
-    if credentials or not (upstream and os.environ.get(upstream['credential'])):
-        upstream = None
+    upstreams = getattr(adapter, 'upstreams', [])
+    upstream = None if credentials else next((u for u in upstreams if os.environ.get(u['credential'])), None)
     if not credentials and not upstream and not (auth_store and auth_store.exists()):
-        raise SystemExit(f'set one of {", ".join(adapter.credentials)}' + (f' or create {auth_store}' if auth_store else '')
-                         + (f" or {adapter.upstream['credential']}" if hasattr(adapter, 'upstream') else ''))
+        raise SystemExit(f'set one of {", ".join(adapter.credentials + [u["credential"] for u in upstreams])}'
+                         + (f' or create {auth_store}' if auth_store else ''))
     secrets = [os.environ[c] for c in credentials] + ([os.environ[upstream['credential']]] if upstream else [])
     started = now()
     run_id = re.sub(r'[^a-z0-9-]+', '-', f'{problem.name}-{agent_name}-{model}-{lang}-{started:%Y%m%d%H%M%S}'.lower())

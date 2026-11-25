@@ -61,7 +61,7 @@ isu-bench v1.1の結果です。各構成の試行は1回だけなので、小�
 動作要件: Dockerが動作するLinux、`ap-northeast-1` の認証情報を設定したAWS CLI v2（1試行でオンデマンドのCインスタンス13 vCPU）、Python 3.10以上、git、ssh。費用は1試行につきEC2が1時間あたり約$0.64で、これにモデルの利用料が加わります。
 
 ```sh
-export ANTHROPIC_API_KEY=...   # または CLAUDE_CODE_OAUTH_TOKEN / OPENAI_API_KEY / DEEPSEEK_API_KEY / OLLAMA_API_KEY / GEMINI_API_KEY
+export ANTHROPIC_API_KEY=...   # または CLAUDE_CODE_OAUTH_TOKEN / OPENAI_API_KEY / DEEPSEEK_API_KEY / OLLAMA_API_KEY / SAKURA_API_KEY / GEMINI_API_KEY
 python3 -m isubench run --problem isumail --agent claude-code --model claude-opus-5-5 --effort high
 python3 -m isubench table        # results/ にあるすべての結果
 python3 -m isubench teardown <run_id>
@@ -74,7 +74,7 @@ python3 -m isubench teardown <run_id>
 | Claude Code | `claude-code` | |
 | Codex | `codex` | isu-bench専用のChatGPTログインも使えます: `docker run --rm -it -v ~/.config/isu-bench/codex:/home/agent/.codex isu-bench-agent:v1 codex login --device-auth` |
 | Antigravity CLI | `agy` | Gemini APIのモデルを名前で指定します（`--model gemini-4-carbon`）。`--effort` は `low`・`medium`・`high`。Web検索はモデルAPI側で実行されてプロキシを通らないため、フックで無効化しています |
-| DeepSeek Harness | `dsh` | `OLLAMA_API_KEY` を設定するとOllama Cloudで動きます。ベンチマーク1回に約70秒かかるため、コマンドのタイムアウトを60秒から10分に延ばしています |
+| DeepSeek Harness | `dsh` | `OLLAMA_API_KEY` を設定するとOllama Cloudで、`SAKURA_API_KEY` を設定するとさくらのAI Engine（`--model preview/GLM-5.3-Flash`）で動きます。ベンチマーク1回に約70秒かかるため、コマンドのタイムアウトを60秒から10分に延ばしています |
 
 - `agy` では、isu-bench専用のGoogleログインも使えます。`GEMINI_API_KEY` が未設定のときに使われます。ログインには `docker run --rm -it -v ~/.config/isu-bench/agy:/home/agent/.gemini/antigravity-cli isu-bench-agent:v1 agy` を実行してGoogle OAuthを選び、ログインページに表示されるコードを貼り付けます。初回画面では、Googleによる操作データ収集への同意にチェックが入っているので外します。ログイン後は、`agy models` でそのアカウント向けに一覧表示されるモデルを指定できます（例: `--model gemini-4-neon --effort high`）。
 

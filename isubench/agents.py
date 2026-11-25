@@ -113,18 +113,27 @@ class DeepSeekHarness:
     name = 'dsh'
     domains = ['api.deepseek.com']
     credentials = ['DEEPSEEK_API_KEY']
-    # Ollama Cloud accepts only bearer auth while dsh sends x-api-key, so the proxy sidecar adds the key on the way.
-    upstream = {'credential': 'OLLAMA_API_KEY', 'host': 'ollama.com',
-                'env': {'DEEPSEEK_BASE_URL': 'http://proxy:3129', 'DEEPSEEK_API_KEY': 'held-by-proxy'}}
+    # Ollama Cloud and SAKURA AI Engine accept only bearer auth while dsh sends x-api-key, so the proxy sidecar adds the key on the way.
+    upstreams = [{'credential': credential, 'host': host,
+                  'env': {'DEEPSEEK_BASE_URL': 'http://proxy:3129', 'DEEPSEEK_API_KEY': 'held-by-proxy'}}
+                 for credential, host in (('OLLAMA_API_KEY', 'ollama.com'), ('SAKURA_API_KEY', 'api.ai.sakura.ad.jp'))]
     env = {'DSH_HOME': '/home/agent/.dsh', 'DSH_PERMISSION_MODE': 'danger-full-access'}
     version = ['dsh', '--version']
     patch = '/home/agent/dsh.patch.yml'
+    # dsh reserves 256K output tokens per request by default, which leaves no room for a prompt in these windows.
+    context_windows = {'preview/Kimi-K2.7-Code': 262144, 'preview/gemma-4-31B-it': 262144}
 
     def patch_text(self, model, effort):
         rows = ['- id: tool-web\n  disabled: true\n', '- id: web-search-deepseek\n  disabled: true\n',
                 '- id: web-fetch-http\n  disabled: true\n', '- id: session-log-deepseek\n  disabled: true\n',
                 # The default 60 s command timeout is shorter than one benchmark run.
-                '- id: bash-sandbox\n  config:\n    timeoutMs: 600000\n']
+                '- id: bash-sandbox\n  config:\n    timeoutMs: 600000\n',
+                # SAKURA AI Engine answers a rate limit with Retry-After: 60, past dsh's default 10 s cap, so dsh gave up at once.
+                '- id: llm-deepseek\n  config:\n    retryPolicy:\n      mode: normal\n      maxRetries: 20\n'
+                '      backoff:\n        maxDelayMs: 120000\n']
+        if model in self.context_windows:
+            rows.append(f'    models:\n      - id: {model}\n        contextWindow: {self.context_windows[model]}\n'
+                        '        maxTokens: 65536\n')
         return ''.join(rows) + ('- id: agent-default-model\n  config:\n    provider: deepseek-official\n'
                                 f'    model: {model}\n    reasoningEffort: {effort}\n')
 

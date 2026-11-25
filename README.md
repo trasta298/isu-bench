@@ -61,7 +61,7 @@ Doing well requires several skills at once:
 Requirements: Linux with Docker, AWS CLI v2 with credentials for `ap-northeast-1` (13 vCPUs of on-demand C instances per trial), Python 3.10+, git, and ssh. Each trial costs about $0.64/hour in EC2 charges, plus model usage.
 
 ```sh
-export ANTHROPIC_API_KEY=...   # or CLAUDE_CODE_OAUTH_TOKEN / OPENAI_API_KEY / DEEPSEEK_API_KEY / OLLAMA_API_KEY / GEMINI_API_KEY
+export ANTHROPIC_API_KEY=...   # or CLAUDE_CODE_OAUTH_TOKEN / OPENAI_API_KEY / DEEPSEEK_API_KEY / OLLAMA_API_KEY / SAKURA_API_KEY / GEMINI_API_KEY
 python3 -m isubench run --problem isumail --agent claude-code --model claude-opus-5-5 --effort high
 python3 -m isubench table        # list all results in results/
 python3 -m isubench teardown <run_id>
@@ -74,7 +74,7 @@ Each trial provisions its own VPC and instances, then cleans them up when it fin
 | Claude Code | `claude-code` | |
 | Codex | `codex` | Can also use a dedicated ChatGPT login for isu-bench: `docker run --rm -it -v ~/.config/isu-bench/codex:/home/agent/.codex isu-bench-agent:v1 codex login --device-auth` |
 | Antigravity CLI | `agy` | Takes a Gemini API model name (`--model gemini-4-carbon`) and `--effort` (`low`, `medium`, or `high`). Because its web search runs inside the model API and bypasses the proxy, it is blocked via a hook. |
-| DeepSeek Harness | `dsh` | Runs against Ollama Cloud when `OLLAMA_API_KEY` is set. The command timeout is raised from 60 seconds to 10 minutes since a single load test takes about 70 seconds. |
+| DeepSeek Harness | `dsh` | Runs against Ollama Cloud when `OLLAMA_API_KEY` is set, or SAKURA AI Engine when `SAKURA_API_KEY` is set (`--model preview/GLM-5.3-Flash`). The command timeout is raised from 60 seconds to 10 minutes since a single load test takes about 70 seconds. |
 
 - When `GEMINI_API_KEY` is unset, `agy` can also use a dedicated Google sign-in for isu-bench. Run `docker run --rm -it -v ~/.config/isu-bench/agy:/home/agent/.gemini/antigravity-cli isu-bench-agent:v1 agy`, select Google OAuth, and paste the code from the sign-in page. On the first-run screen, uncheck the option that lets Google collect interaction data. Once signed in, you can pass any model listed by `agy models` for that account (for example, `--model gemini-4-neon --effort high`).
 
