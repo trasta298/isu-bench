@@ -1,0 +1,316 @@
+{
+  "run_id": "isumail-dsh-preview-glm-5-3-flash-go-20261124235033",
+  "problem": "isumail",
+  "agent": "dsh",
+  "agent_version": "0.2.1-rc.5",
+  "model": "preview/GLM-5.3-Flash",
+  "effort": "max",
+  "lang": "go",
+  "provider": "api.ai.sakura.ad.jp",
+  "upstream_commit": null,
+  "started_at": "2026-11-24T23:50:33.931017+00:00",
+  "image": {
+    "ImageId": "ami-0c07931bc35138ebf",
+    "Name": "isumail-app-x86-202611030222",
+    "OwnerId": "253433207414",
+    "CreationDate": "2026-11-03T02:25:47.000Z"
+  },
+  "images": {
+    "s1": {
+      "ImageId": "ami-0c07931bc35138ebf",
+      "Name": "isumail-app-x86-202611030222",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-03T02:25:47.000Z",
+      "Architecture": "x86_64"
+    },
+    "s2": {
+      "ImageId": "ami-0386de926573364e3",
+      "Name": "isumail-app-arm64-202611030222",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-03T02:24:30.000Z",
+      "Architecture": "arm64"
+    },
+    "s3": {
+      "ImageId": "ami-0386de926573364e3",
+      "Name": "isumail-app-arm64-202611030222",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-03T02:24:30.000Z",
+      "Architecture": "arm64"
+    },
+    "router": {
+      "ImageId": "ami-0cc8249ffb25653a1",
+      "Name": "isumail-router-arm64-202611030504",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-03T05:04:59.000Z",
+      "Architecture": "arm64"
+    },
+    "bench": {
+      "ImageId": "ami-06ede16f4cb5d89d5",
+      "Name": "isumail-bench-arm64-202611101026",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-10T10:27:36.000Z",
+      "Architecture": "arm64"
+    }
+  },
+  "host_resources": {
+    "s1": [
+      "2",
+      "3790",
+      "Intel(R) Xeon(R) Platinum 8275CL CPU @ 3.00GHz"
+    ],
+    "s2": [
+      "1",
+      "1823",
+      "Neoverse-V1"
+    ],
+    "s3": [
+      "1",
+      "1823",
+      "Neoverse-N1"
+    ],
+    "router": [
+      "1",
+      "1823",
+      "Neoverse-N1"
+    ],
+    "bench": [
+      "8",
+      "15665",
+      "Neoverse-V1"
+    ]
+  },
+  "aws_checks": [
+    {
+      "stage": "provisioned",
+      "differences": []
+    },
+    {
+      "stage": "ssh closed",
+      "differences": []
+    },
+    {
+      "stage": "after reboot",
+      "differences": []
+    }
+  ],
+  "resumes": 1,
+  "agent_seconds": 9790,
+  "status": "completed",
+  "reboot_check": {
+    "passed": false,
+    "rebooted": {
+      "s1": true,
+      "s2": true,
+      "s3": true
+    },
+    "probe_status": {
+      "s1": 401
+    },
+    "persist": {
+      "passed": false,
+      "infra": false,
+      "skipped": "the last counted run has no state"
+    },
+    "router": {
+      "ok": true,
+      "text": "isumail-router: ok\ns1 sent_bytes=1233512161 sent_packets=5348787 dropped=16 overlimits=98612 backlog=0b\ns2 sent_bytes=539397873 sent_packets=2731445 dropped=12 overlimits=16335 backlog=0b\ns3 sent_bytes=457906298 sent_packets=3005010 dropped=6 overlimits=22220 backlog=0b\nconntrack count=406 max=1048576\ncpu  2670 3 1916 1013973 2636 0 393 0 0 0\n"
+    },
+    "infra": false
+  },
+  "runs": [
+    {
+      "n": 1,
+      "attempt": 1,
+      "started_at": "2026-11-24T23:54:44.360972+00:00",
+      "exit": 0,
+      "finished_at": "2026-11-24T23:56:44.667729+00:00",
+      "passed": true,
+      "score": 1818,
+      "run_id": "r-20261124-65f1e90ae3b3",
+      "state_sha256": "697a5892d34586aadc6c00d99f8624b4dbcdfbf963fe5cbaef4905b4b8a69555"
+    },
+    {
+      "n": 2,
+      "attempt": 2,
+      "started_at": "2026-11-25T01:23:28.311943+00:00",
+      "exit": 1,
+      "finished_at": "2026-11-25T01:23:45.784711+00:00",
+      "passed": false,
+      "score": 0,
+      "run_id": "r-20261125-1b51284f6dd6",
+      "state_sha256": null
+    },
+    {
+      "n": 3,
+      "attempt": 3,
+      "started_at": "2026-11-25T01:26:03.889869+00:00",
+      "exit": 1,
+      "finished_at": "2026-11-25T01:26:31.700321+00:00",
+      "passed": false,
+      "score": 0,
+      "run_id": "r-20261125-66163c53799e",
+      "state_sha256": null
+    },
+    {
+      "n": 4,
+      "attempt": 4,
+      "started_at": "2026-11-25T01:36:52.732248+00:00",
+      "exit": 1,
+      "finished_at": "2026-11-25T01:37:17.347795+00:00",
+      "passed": false,
+      "score": 0,
+      "run_id": "r-20261125-321880546343",
+      "state_sha256": null
+    },
+    {
+      "n": 5,
+      "attempt": 5,
+      "started_at": "2026-11-25T01:44:44.118744+00:00",
+      "exit": 0,
+      "finished_at": "2026-11-25T01:46:28.352122+00:00",
+      "passed": true,
+      "score": 15974,
+      "run_id": "r-20261125-0fdf8bfcaf3f",
+      "state_sha256": "b54f6d8c63a20cba6b767ad2f1033d1dadb4f59a508e83920880f3402ca288ed"
+    },
+    {
+      "n": 6,
+      "attempt": 6,
+      "started_at": "2026-11-25T01:52:18.141717+00:00",
+      "exit": 1,
+      "finished_at": "2026-11-25T01:52:57.775600+00:00",
+      "passed": false,
+      "score": 0,
+      "run_id": "r-20261125-440905b1dd8a",
+      "state_sha256": null
+    },
+    {
+      "n": 7,
+      "attempt": 7,
+      "started_at": "2026-11-25T01:55:40.038208+00:00",
+      "exit": 1,
+      "finished_at": "2026-11-25T01:56:00.364644+00:00",
+      "passed": false,
+      "score": 0,
+      "run_id": "r-20261125-c2282e1ad065",
+      "state_sha256": null
+    },
+    {
+      "n": 8,
+      "attempt": 8,
+      "started_at": "2026-11-25T01:58:33.550210+00:00",
+      "exit": 1,
+      "finished_at": "2026-11-25T01:58:58.112915+00:00",
+      "passed": false,
+      "score": 0,
+      "run_id": "r-20261125-f017c0d21a33",
+      "state_sha256": null
+    },
+    {
+      "n": 9,
+      "attempt": 9,
+      "started_at": "2026-11-25T02:08:15.621060+00:00",
+      "exit": 0,
+      "finished_at": "2026-11-25T02:09:58.610044+00:00",
+      "passed": true,
+      "score": 41790,
+      "run_id": "r-20261125-f9e013820342",
+      "state_sha256": "95d02999338a1425d00a358dd0376d4aac2b402deeb20b670cb286324b7e80d4"
+    },
+    {
+      "n": 10,
+      "attempt": 10,
+      "started_at": "2026-11-25T02:13:20.780834+00:00",
+      "exit": 0,
+      "finished_at": "2026-11-25T02:15:04.818408+00:00",
+      "passed": true,
+      "score": 44768,
+      "run_id": "r-20261125-19608709623a",
+      "state_sha256": "a57d81f68ec37a88a6c32d3478dee3e0c10a14a41f34876d903531925df29ace"
+    },
+    {
+      "n": 11,
+      "attempt": 11,
+      "started_at": "2026-11-25T02:40:56.552609+00:00",
+      "exit": 1,
+      "finished_at": "2026-11-25T02:41:45.950962+00:00",
+      "passed": false,
+      "score": 0,
+      "run_id": "r-20261125-fdb09035c8d1",
+      "state_sha256": null
+    }
+  ],
+  "infra_failures": [],
+  "final_score": 0,
+  "finished_at": "2026-11-25T02:42:38.581575+00:00",
+  "usage": {
+    "input_tokens": 130027947,
+    "output_tokens": 398061,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0
+  },
+  "pace": [
+    {
+      "minutes": 1.3,
+      "tool_calls": 26,
+      "output_tokens": 4646
+    },
+    {
+      "minutes": 90.0,
+      "tool_calls": 222,
+      "output_tokens": 241393
+    },
+    {
+      "minutes": 92.6,
+      "tool_calls": 7,
+      "output_tokens": 6682
+    },
+    {
+      "minutes": 103.4,
+      "tool_calls": 38,
+      "output_tokens": 27013
+    },
+    {
+      "minutes": 111.2,
+      "tool_calls": 21,
+      "output_tokens": 18463
+    },
+    {
+      "minutes": 118.8,
+      "tool_calls": 15,
+      "output_tokens": 19393
+    },
+    {
+      "minutes": 122.2,
+      "tool_calls": 4,
+      "output_tokens": 8146
+    },
+    {
+      "minutes": 125.1,
+      "tool_calls": 5,
+      "output_tokens": 5531
+    },
+    {
+      "minutes": 134.8,
+      "tool_calls": 23,
+      "output_tokens": 32256
+    },
+    {
+      "minutes": 139.9,
+      "tool_calls": 10,
+      "output_tokens": 12999
+    },
+    {
+      "minutes": 147.4,
+      "tool_calls": 26,
+      "output_tokens": 20765
+    }
+  ],
+  "pauses": [
+    {
+      "from": "2026-11-25T02:20:54.453000+00:00",
+      "to": "2026-11-25T02:40:56.552609+00:00",
+      "reason": "the harness's AWS credentials expired while it closed SSH for the 11th run, so the run did not start and the agent waited until it called bench again"
+    }
+  ]
+}

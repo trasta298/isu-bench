@@ -2,6 +2,7 @@
 # (standard tier; no request in these trials passed 272K input tokens) and DeepSeek's pricing page (deepseek-flash is
 # V4.1-Flash-1017, at the peak rate; off-peak is half). Google's is its introductory price of 2026-11-11, which doubles on 2026-12-01
 # (Gemini 4 Hydrogen's checked on 2026-11-19). Gemini 4 Neon's is the list price of Google's launch post, checked on 2026-11-20.
+# GLM-5.3-Flash ran on SAKURA AI Engine and is priced at Z.ai's own API rate, the one most listings quote, checked on 2026-11-25.
 PRICES = {
     # Claude Code writes its prompt cache with the 1-hour TTL, billed at twice the input price.
     'claude-opus-5-5': {'input': 4.00, 'output': 20.00, 'cache_read': 0.20, 'cache_write': 8.00},
@@ -15,6 +16,7 @@ PRICES = {
     'gemini-4-carbon': {'input': 2.00, 'output': 10.00, 'cache_read': 0.10},
     'gemini-4-hydrogen': {'input': 1.50, 'output': 7.50, 'cache_read': 0.075},
     'gemini-4-neon': {'input': 3.00, 'output': 15.00, 'cache_read': 0.15},
+    'preview/GLM-5.3-Flash': {'input': 0.15, 'output': 0.50, 'cache_read': 0.03},
 }
 
 

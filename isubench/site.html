@@ -370,7 +370,7 @@ const T = {
     tokens: 'Tokens',
     detailNote: ['Token counts come from each agent\'s transcripts and are not strictly comparable across providers. "Input" excludes cached tokens.'],
     boardNote: ['Time is total active agent working time.',
-                'API cost is calculated from each trial\'s token usage using provider list prices (checked 2026-11-03; Anthropic 2026-11-10; Google 2026-11-11, with Gemini 4 Hydrogen on 2026-11-19 and Gemini 4 Neon on 2026-11-20; GPT-6.2 2026-11-18). DeepSeek uses its peak rate (off-peak is half), and Gemini 4 Carbon uses its introductory rate (which doubles on 2026-12-01). Hover over a cost to see the per-token breakdown.'],
+                'API cost is calculated from each trial\'s token usage using provider list prices (checked 2026-11-03; Anthropic 2026-11-10; Google 2026-11-11, with Gemini 4 Hydrogen on 2026-11-19 and Gemini 4 Neon on 2026-11-20; GPT-6.2 2026-11-18; GLM-5.3-Flash at Z.ai\'s rate, 2026-11-25). DeepSeek uses its peak rate (off-peak is half), and Gemini 4 Carbon uses its introductory rate (which doubles on 2026-12-01). Hover over a cost to see the per-token breakdown.'],
     costHead: 'List price per 1M tokens × token count',
     costKinds: [['input', 'Input'], ['output', 'Output'], ['cache_read', 'Cache read'], ['cache_write', 'Cache write']],
   },
@@ -392,7 +392,7 @@ const T = {
     tokens: 'トークン',
     detailNote: ['トークン数は各エージェントの会話記録から集計したもので、提供元をまたいだ厳密な比較はできません。「入力」にはキャッシュ分を含みません。'],
     boardNote: ['作業時間はエージェントの実稼働時間です。',
-                'API換算の費用は、各試行のトークン数に各社の定価を掛けた値です（2026年11月3日時点。Anthropicは11月10日、Googleは11月11日、GPT-6.2は11月18日、Gemini 4 Hydrogenは11月19日、Gemini 4 Neonは11月20日時点）。DeepSeekはピーク時の料金（オフピーク時は半額）、Gemini 4 Carbonは導入価格（12月1日から2倍）で計算しています。費用にカーソルを合わせると内訳が表示されます。'],
+                'API換算の費用は、各試行のトークン数に各社の定価を掛けた値です（2026年11月3日時点。Anthropicは11月10日、Googleは11月11日、GPT-6.2は11月18日、Gemini 4 Hydrogenは11月19日、Gemini 4 Neonは11月20日、GLM-5.3-FlashはZ.aiの料金で11月25日時点）。DeepSeekはピーク時の料金（オフピーク時は半額）、Gemini 4 Carbonは導入価格（12月1日から2倍）で計算しています。費用にカーソルを合わせると内訳が表示されます。'],
     costHead: '100万トークンあたりの定価 × トークン数',
     costKinds: [['input', '入力'], ['output', '出力'], ['cache_read', 'キャッシュ読込'], ['cache_write', 'キャッシュ書込']],
   },
@@ -453,10 +453,10 @@ const hideTip = () => { tip.style.display = 'none'; };
 const hits = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 const width = svg => Math.max(280, svg.parentElement.clientWidth - 2 * parseFloat(getComputedStyle(svg.parentElement).paddingLeft));
 
-// Until a choice is made, a model replaced by its newer version is off.
+// Until a choice is made, a model replaced by its newer version, or listed in OFF of site.py, is off.
 // Each chart keeps its own choice, made in the table under it.
 const chosen = { chart: new Map(), scatter: new Map() };
-const shown = (of, r) => chosen[of].get(r.config) ?? !r.old;
+const shown = (of, r) => chosen[of].get(r.config) ?? !r.off;
 
 function modelCell(of, r, row, redraw) {
   const cell = row.insertCell();

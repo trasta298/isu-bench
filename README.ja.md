@@ -24,9 +24,12 @@ isu-bench v1.1の結果です。各構成の試行は1回だけなので、小�
 | GPT-6.2 Sol | Codex 0.169.0 | xhigh | **14.1%** | 48分 | $4.14 |
 | GPT-6 Astra | Codex 0.166.0 | xhigh | **9.7%** | 46分 | $13.72 |
 | DeepSeek V4.1 Flash | DeepSeek Harness 0.2.1-rc.5 | max | **0.8%** | 48分 | $0.42 |
+| Kimi K2.7 Code | DeepSeek Harness 0.2.1-rc.5 | max | **0.2%** | 34分 | - |
+| Gemma 4 31B | DeepSeek Harness 0.2.1-rc.5 | max | **0.2%** | 33分 | - |
+| GLM-5.3-Flash | DeepSeek Harness 0.2.1-rc.5 | max | **0.0%** | 2時間23分 | $19.70 |
 
 - 初期状態では約1,744点（0.2%）で、実行ごとに5%ほどばらつきます。
-- API換算の費用は、各試行のトークン数に2026年11月時点の各社の定価を掛けた値です（[isubench/prices.py](isubench/prices.py)）。DeepSeekはピーク時の料金、Gemini 4 Carbonは導入価格（12月1日から2倍）で計算しています。
+- API換算の費用は、各試行のトークン数に2026年11月時点の各社の定価を掛けた値です（[isubench/prices.py](isubench/prices.py)）。DeepSeekはピーク時の料金、Gemini 4 Carbonは導入価格（12月1日から2倍）で計算しています。GLM-5.3-FlashはさくらのAI Engineで動かし、Z.aiの料金で計算しています。
 
 ## 仕組み
 
