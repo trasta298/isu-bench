@@ -14,6 +14,7 @@ isu-bench v1.1の結果です。各構成の試行は1回だけなので、小�
 
 | モデル | エージェント | effort | スコア | 作業時間 | API換算の費用 |
 |---|---|---|---:|---:|---:|
+| GPT-6.3 Astra | Codex 0.177.1 | xhigh | **63.2%** | 49分 | $19.48 |
 | Claude Fable 5.2 | Claude Code 2.1.321 | high | **58.4%** | 4時間31分 | $76.55 |
 | Gemini 4 Neon | Antigravity CLI 1.5.12 | high | **54.7%** | 2時間4分 | $18.98 |
 | Gemini 4 Carbon | Antigravity CLI 1.5.5 | medium | **51.9%** | 3時間9分 | $39.27 |
@@ -29,7 +30,7 @@ isu-bench v1.1の結果です。各構成の試行は1回だけなので、小�
 | GLM-5.3-Flash | DeepSeek Harness 0.2.1-rc.5 | max | **0.0%** | 2時間23分 | $19.70 |
 
 - 初期状態では約1,744点（0.2%）で、実行ごとに5%ほどばらつきます。
-- API換算の費用は、各試行のトークン数に2026年11月時点の各社の定価を掛けた値です（[isubench/prices.py](isubench/prices.py)）。DeepSeekはピーク時の料金、Gemini 4 Carbonは導入価格（12月1日から2倍）で計算しています。GLM-5.3-FlashはさくらのAI Engineで動かし、Z.aiの料金で計算しています。
+- API換算の費用は、各試行のトークン数に2026年11〜12月時点の各社の定価を掛けた値です（[isubench/prices.py](isubench/prices.py)）。DeepSeekはピーク時の料金、Gemini 4 Carbonは導入価格（12月1日から2倍）で計算しています。GLM-5.3-FlashはさくらのAI Engineで動かし、Z.aiの料金で計算しています。
 
 ## 仕組み
 

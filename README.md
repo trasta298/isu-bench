@@ -14,6 +14,7 @@ Results for isu-bench v1.1. Each configuration was run once, so small difference
 
 | Model | Agent | Effort | Score | Time | API cost |
 |---|---|---|---:|---:|---:|
+| GPT-6.3 Astra | Codex 0.177.1 | xhigh | **63.2%** | 49 min | $19.48 |
 | Claude Fable 5.2 | Claude Code 2.1.321 | high | **58.4%** | 4 h 31 min | $76.55 |
 | Gemini 4 Neon | Antigravity CLI 1.5.12 | high | **54.7%** | 2 h 4 min | $18.98 |
 | Gemini 4 Carbon | Antigravity CLI 1.5.5 | medium | **51.9%** | 3 h 9 min | $39.27 |
@@ -29,7 +30,7 @@ Results for isu-bench v1.1. Each configuration was run once, so small difference
 | GLM-5.3-Flash | DeepSeek Harness 0.2.1-rc.5 | max | **0.0%** | 2 h 23 min | $19.70 |
 
 - Unmodified, the service scores about 1,744 points (0.2%), with roughly 5% run-to-run variance.
-- API cost is calculated from each trial's token usage using the providers' November 2026 list prices ([isubench/prices.py](isubench/prices.py)). DeepSeek is priced at its peak rate, and Gemini 4 Carbon at its introductory rate (which doubles on 2026-12-01). GLM-5.3-Flash ran on SAKURA AI Engine and is priced at Z.ai's rate.
+- API cost is calculated from each trial's token usage using the providers' November and December 2026 list prices ([isubench/prices.py](isubench/prices.py)). DeepSeek is priced at its peak rate, and Gemini 4 Carbon at its introductory rate (which doubles on 2026-12-01). GLM-5.3-Flash ran on SAKURA AI Engine and is priced at Z.ai's rate.
 
 ## How it works
 
