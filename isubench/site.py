@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import shutil
@@ -65,6 +66,8 @@ def build(out):
         html = html.replace('{%s}' % key.upper(), f'{problems[0][key]:,}')
     data = json.dumps({'colors': colors, 'problems': problems}).replace('<', '\\u003c')
     html = html.replace('/*DATA*/', data)
+    # Link previews cache the card by its URL, so a new card gets a new one.
+    html = html.replace('{OG}', hashlib.sha256((ROOT / 'docs' / 'og.png').read_bytes()).hexdigest()[:8])
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     (out / 'index.html').write_text(html)
