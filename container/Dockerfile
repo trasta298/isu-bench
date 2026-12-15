@@ -5,7 +5,7 @@ ARG GID=1000
 ARG GO_VERSION=1.23.2
 ARG CLAUDE_CODE_VERSION=2.1.321
 ARG CODEX_VERSION=0.177.1
-ARG DSH_VERSION=0.2.1-rc.5
+ARG DSH_VERSION=0.3.0-rc.2
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends python3 netcat-openbsd openssh-client git curl jq \
