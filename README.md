@@ -23,8 +23,9 @@ Results for isu-bench v1.1. Each configuration was run once, so small difference
 | Gemini 4 Hydrogen | Antigravity CLI 1.5.12 | high | **17.8%** | 1 h 21 min | $10.52 |
 | GPT-6.1 Sol | Codex 0.166.0 | xhigh | **15.2%** | 46 min | $2.38 |
 | GPT-6.2 Sol | Codex 0.169.0 | xhigh | **14.1%** | 48 min | $4.14 |
+| DeepSeek V4.1 Flash 1214 | DeepSeek Harness 0.3.0-rc.2 | max | **10.6%** | 1 h 20 min | $0.83 |
 | GPT-6 Astra | Codex 0.166.0 | xhigh | **9.7%** | 46 min | $13.72 |
-| DeepSeek V4.1 Flash | DeepSeek Harness 0.2.1-rc.5 | max | **0.8%** | 48 min | $0.42 |
+| DeepSeek V4.1 Flash 1017 | DeepSeek Harness 0.2.1-rc.5 | max | **0.8%** | 48 min | $0.42 |
 | Kimi K2.7 Code | DeepSeek Harness 0.2.1-rc.5 | max | **0.2%** | 34 min | - |
 | Gemma 4 31B | DeepSeek Harness 0.2.1-rc.5 | max | **0.2%** | 33 min | - |
 | GLM-5.3-Flash | DeepSeek Harness 0.2.1-rc.5 | max | **0.0%** | 2 h 23 min | $19.70 |

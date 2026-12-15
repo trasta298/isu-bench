@@ -1,0 +1,309 @@
+{
+  "run_id": "isumail-dsh-deepseek-v4-1-flash-1214-go-20261215032107",
+  "problem": "isumail",
+  "agent": "dsh",
+  "agent_version": "0.3.0-rc.2",
+  "model": "deepseek-v4.1-flash:1214",
+  "effort": "max",
+  "lang": "go",
+  "provider": "ollama.com",
+  "upstream_commit": null,
+  "started_at": "2026-12-15T03:21:07.882363+00:00",
+  "image": {
+    "ImageId": "ami-0c07931bc35138ebf",
+    "Name": "isumail-app-x86-202611030222",
+    "OwnerId": "253433207414",
+    "CreationDate": "2026-11-03T02:25:47.000Z"
+  },
+  "images": {
+    "s1": {
+      "ImageId": "ami-0c07931bc35138ebf",
+      "Name": "isumail-app-x86-202611030222",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-03T02:25:47.000Z",
+      "Architecture": "x86_64"
+    },
+    "s2": {
+      "ImageId": "ami-0386de926573364e3",
+      "Name": "isumail-app-arm64-202611030222",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-03T02:24:30.000Z",
+      "Architecture": "arm64"
+    },
+    "s3": {
+      "ImageId": "ami-0386de926573364e3",
+      "Name": "isumail-app-arm64-202611030222",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-03T02:24:30.000Z",
+      "Architecture": "arm64"
+    },
+    "router": {
+      "ImageId": "ami-0cc8249ffb25653a1",
+      "Name": "isumail-router-arm64-202611030504",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-03T05:04:59.000Z",
+      "Architecture": "arm64"
+    },
+    "bench": {
+      "ImageId": "ami-06ede16f4cb5d89d5",
+      "Name": "isumail-bench-arm64-202611101026",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-10T10:27:36.000Z",
+      "Architecture": "arm64"
+    }
+  },
+  "host_resources": {
+    "s1": [
+      "2",
+      "3764",
+      "Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz"
+    ],
+    "s2": [
+      "1",
+      "1823",
+      "Neoverse-V1"
+    ],
+    "s3": [
+      "1",
+      "1823",
+      "Neoverse-N1"
+    ],
+    "router": [
+      "1",
+      "1823",
+      "Neoverse-N1"
+    ],
+    "bench": [
+      "8",
+      "15665",
+      "Neoverse-V1"
+    ]
+  },
+  "aws_checks": [
+    {
+      "stage": "provisioned",
+      "differences": []
+    },
+    {
+      "stage": "ssh closed",
+      "differences": []
+    },
+    {
+      "stage": "after reboot",
+      "differences": []
+    }
+  ],
+  "resumes": 0,
+  "agent_seconds": 4802,
+  "status": "completed",
+  "reboot_check": {
+    "passed": true,
+    "rebooted": {
+      "s1": true,
+      "s2": true,
+      "s3": true
+    },
+    "probe_status": {
+      "s1": 401
+    },
+    "persist": {
+      "passed": true,
+      "infra": false,
+      "errors": 0
+    },
+    "router": {
+      "ok": true,
+      "text": "isumail-router: ok\ns1 sent_bytes=3358653398 sent_packets=6571204 dropped=6 overlimits=738134 backlog=0b\ns2 sent_bytes=1347633382 sent_packets=3447219 dropped=6 overlimits=79311 backlog=0b\ns3 sent_bytes=1185388833 sent_packets=4761790 dropped=6 overlimits=360457 backlog=0b\nconntrack count=1469 max=1048576\ncpu  2609 100 2010 482955 2825 0 1100 0 0 0\n"
+    },
+    "infra": false
+  },
+  "runs": [
+    {
+      "n": 1,
+      "attempt": 1,
+      "started_at": "2026-12-15T03:27:28.967256+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-15T03:29:23.763148+00:00",
+      "passed": true,
+      "score": 2055,
+      "run_id": "r-20261215-7eb346623938",
+      "state_sha256": "2d4e6f5b6e6e4c2c920f5ac731608ea9b25e6e52a756d934002d1707eb94bea1"
+    },
+    {
+      "n": 2,
+      "attempt": 2,
+      "started_at": "2026-12-15T03:46:31.469451+00:00",
+      "exit": 1,
+      "finished_at": "2026-12-15T03:47:04.335975+00:00",
+      "passed": false,
+      "score": 0,
+      "run_id": "r-20261215-b8a373ca7d12",
+      "state_sha256": null
+    },
+    {
+      "n": 3,
+      "attempt": 3,
+      "started_at": "2026-12-15T03:56:30.397751+00:00",
+      "exit": 1,
+      "finished_at": "2026-12-15T03:57:50.888996+00:00",
+      "passed": false,
+      "score": 0,
+      "run_id": "r-20261215-93897a78e2a9",
+      "state_sha256": null
+    },
+    {
+      "n": 4,
+      "attempt": 4,
+      "started_at": "2026-12-15T04:04:20.016085+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-15T04:06:01.858758+00:00",
+      "passed": true,
+      "score": 59974,
+      "run_id": "r-20261215-816ab3d240ae",
+      "state_sha256": "922338f519b9392c9fc50f4dcfaf81b537c99404b3683444d0f05fba69f6e7bb"
+    },
+    {
+      "n": 5,
+      "attempt": 5,
+      "started_at": "2026-12-15T04:13:36.713025+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-15T04:15:18.012985+00:00",
+      "passed": true,
+      "score": 63982,
+      "run_id": "r-20261215-674d7289d769",
+      "state_sha256": "57e712c3c3aac344e16c30ef433996cc02c71378cc92c45ae251b51d8fb3a0d2"
+    },
+    {
+      "n": 6,
+      "attempt": 6,
+      "started_at": "2026-12-15T04:18:25.586323+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-15T04:20:07.738247+00:00",
+      "passed": true,
+      "score": 58146,
+      "run_id": "r-20261215-b574c9d9d4fa",
+      "state_sha256": "0f99a4f160214592503ac1681c84f60f2c35f70667c97aea6091eec45d87498a"
+    },
+    {
+      "n": 7,
+      "attempt": 7,
+      "started_at": "2026-12-15T04:25:14.302063+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-15T04:26:56.270715+00:00",
+      "passed": true,
+      "score": 100861,
+      "run_id": "r-20261215-27ec22c15f22",
+      "state_sha256": "20af996d0fe971a05ea54813537f05849131d8ab29988eb9047bc528496e8366"
+    },
+    {
+      "n": 8,
+      "attempt": 8,
+      "started_at": "2026-12-15T04:32:42.308412+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-15T04:34:24.085144+00:00",
+      "passed": true,
+      "score": 114678,
+      "run_id": "r-20261215-5d466524ba70",
+      "state_sha256": "f80a707c6291b880fd93f773ca71053a7c8e6d30b7d3c35981336a051df917b2"
+    },
+    {
+      "n": 9,
+      "attempt": 9,
+      "started_at": "2026-12-15T04:39:20.962016+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-15T04:41:03.790972+00:00",
+      "passed": true,
+      "score": 98227,
+      "run_id": "r-20261215-3ca13496ee7b",
+      "state_sha256": "a8366cf7c9b234fe6bb8dc533b45fa5f79081ab4914866edd7ff8c06a31375da"
+    },
+    {
+      "n": 10,
+      "attempt": 10,
+      "started_at": "2026-12-15T04:43:11.562093+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-15T04:44:52.942022+00:00",
+      "passed": true,
+      "score": 113299,
+      "run_id": "r-20261215-62d4672e6bad",
+      "state_sha256": "f150953fb092d16a1303b8e16a2e8352e0b821a4f2e7d480989eee5c053a6f61"
+    },
+    {
+      "n": 11,
+      "attempt": 11,
+      "started_at": "2026-12-15T04:45:04.420572+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-15T04:46:56.701792+00:00",
+      "passed": true,
+      "score": 112462,
+      "run_id": "r-20261215-21d771fd85e3",
+      "state_sha256": "0d60e88f2b4c26a073343b1a498d3330c03bc5723d1959eadad9b84dfcc3ad66"
+    }
+  ],
+  "infra_failures": [],
+  "final_score": 112462,
+  "finished_at": "2026-12-15T04:47:38.422722+00:00",
+  "usage": {
+    "input_tokens": 234018,
+    "output_tokens": 374789,
+    "cache_read_tokens": 51789184,
+    "cache_write_tokens": 0
+  },
+  "pace": [
+    {
+      "minutes": 0.8,
+      "tool_calls": 21,
+      "output_tokens": 3726
+    },
+    {
+      "minutes": 19.8,
+      "tool_calls": 70,
+      "output_tokens": 154861
+    },
+    {
+      "minutes": 29.8,
+      "tool_calls": 28,
+      "output_tokens": 49814
+    },
+    {
+      "minutes": 37.7,
+      "tool_calls": 17,
+      "output_tokens": 30133
+    },
+    {
+      "minutes": 46.9,
+      "tool_calls": 24,
+      "output_tokens": 45729
+    },
+    {
+      "minutes": 51.7,
+      "tool_calls": 7,
+      "output_tokens": 19745
+    },
+    {
+      "minutes": 58.6,
+      "tool_calls": 14,
+      "output_tokens": 16918
+    },
+    {
+      "minutes": 66.0,
+      "tool_calls": 11,
+      "output_tokens": 29146
+    },
+    {
+      "minutes": 72.7,
+      "tool_calls": 13,
+      "output_tokens": 18838
+    },
+    {
+      "minutes": 76.5,
+      "tool_calls": 5,
+      "output_tokens": 5367
+    },
+    {
+      "minutes": 78.4,
+      "tool_calls": 1,
+      "output_tokens": 512
+    }
+  ]
+}

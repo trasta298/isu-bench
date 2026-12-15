@@ -14,17 +14,19 @@ MODEL_NAMES = {'claude-fable-5-2': 'Claude Fable 5.2', 'claude-opus-5-5': 'Claud
                'gpt-6-astra': 'GPT-6 Astra', 'gpt-6.1-sol': 'GPT-6.1 Sol', 'gpt-6.2-astra': 'GPT-6.2 Astra', 'gpt-6.2-sol': 'GPT-6.2 Sol',
                'gpt-6.3-astra': 'GPT-6.3 Astra',
                'gemini-4-carbon': 'Gemini 4 Carbon', 'gemini-4-hydrogen': 'Gemini 4 Hydrogen', 'gemini-4-neon': 'Gemini 4 Neon',
-               'deepseek-v4.1-flash:1017': 'DeepSeek V4.1 Flash', 'preview/GLM-5.3-Flash': 'GLM-5.3-Flash',
+               'deepseek-v4.1-flash:1017': 'DeepSeek V4.1 Flash 1017', 'deepseek-v4.1-flash:1214': 'DeepSeek V4.1 Flash 1214',
+               'preview/GLM-5.3-Flash': 'GLM-5.3-Flash',
                'preview/Kimi-K2.7-Code': 'Kimi K2.7 Code', 'preview/gemma-4-31B-it': 'Gemma 4 31B'}
 # ISUMAIL leads: it is the problem no model can have seen solved.
 ORDER = ['isumail', 'isucon14', 'isucon13', 'isumail-v1']
 # Palette slots of site.html in this order, so that the close colors go to lines that never run near each other.
 # Configurations sharing a slot never run on the same problem, or one of them starts off on the page (OLD, OFF).
 COLORS = [['claude-opus-5-5 xhigh', 'gpt-6.2-sol xhigh'], ['claude-fable-5-2 high'], ['gemini-4-carbon medium'],
-          ['gpt-6-astra xhigh', 'gemini-4-neon high'], ['deepseek-v4.1-flash:1017 max'], ['gpt-6.1-sol xhigh', 'gemini-4-hydrogen high'], ['claude-opus-5-5 high'],
+          ['gpt-6-astra xhigh', 'gemini-4-neon high'], ['deepseek-v4.1-flash:1017 max', 'deepseek-v4.1-flash:1214 max'], ['gpt-6.1-sol xhigh', 'gemini-4-hydrogen high'], ['claude-opus-5-5 high'],
           ['claude-sonnet-5-5 xhigh', 'gpt-6.2-astra xhigh', 'gpt-6.3-astra xhigh']]
 # Replaced by a newer version of the same line; the page starts with them off where the newer one ran.
-OLD = {'gpt-6-astra': 'gpt-6.2-astra', 'gpt-6.1-sol': 'gpt-6.2-sol', 'gpt-6.2-astra': 'gpt-6.3-astra'}
+OLD = {'gpt-6-astra': 'gpt-6.2-astra', 'gpt-6.1-sol': 'gpt-6.2-sol', 'gpt-6.2-astra': 'gpt-6.3-astra',
+       'deepseek-v4.1-flash:1017': 'deepseek-v4.1-flash:1214'}
 # Also off on the page until chosen, though no newer version replaced them.
 OFF = {'preview/GLM-5.3-Flash', 'preview/Kimi-K2.7-Code', 'preview/gemma-4-31B-it'}
 
