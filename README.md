@@ -14,8 +14,10 @@ Results for isu-bench v1.1. Each configuration was run once, so small difference
 
 | Model | Agent | Effort | Score | Time | API cost |
 |---|---|---|---:|---:|---:|
+| Claude Opus 5.6 | Claude Code 2.1.354 | xhigh with fallback | **75.5%** | 3 h 8 min | $38.55 |
 | GPT-6.3 Astra | Codex 0.177.1 | xhigh | **63.2%** | 49 min | $19.48 |
 | Claude Fable 5.2 | Claude Code 2.1.321 | high | **58.4%** | 4 h 31 min | $76.55 |
+| Claude Sonnet 5.6 | Claude Code 2.1.354 | xhigh | **55.5%** | 2 h 15 min | $9.76 |
 | Gemini 4 Neon | Antigravity CLI 1.5.12 | high | **54.7%** | 2 h 4 min | $18.98 |
 | Gemini 4 Carbon | Antigravity CLI 1.5.5 | medium | **51.9%** | 3 h 9 min | $39.27 |
 | Claude Opus 5.5 | Claude Code 2.1.321 | high | **43.2%** | 2 h 13 min | $22.78 |
@@ -31,6 +33,7 @@ Results for isu-bench v1.1. Each configuration was run once, so small difference
 | GLM-5.3-Flash | DeepSeek Harness 0.2.1-rc.5 | max | **0.0%** | 2 h 23 min | $19.70 |
 
 - Unmodified, the service scores about 1,744 points (0.2%), with roughly 5% run-to-run variance.
+- "With fallback": Claude Opus 5.6's safeguards flagged a message after the 4th load test (74.1%), and Claude Code ran the rest of the trial on Claude Opus 5.5.
 - API cost is calculated from each trial's token usage using the providers' November and December 2026 list prices ([isubench/prices.py](isubench/prices.py)). DeepSeek is priced at its peak rate, and Gemini 4 Carbon at its introductory rate (which doubles on 2026-12-01). GLM-5.3-Flash ran on SAKURA AI Engine and is priced at Z.ai's rate.
 
 ## How it works

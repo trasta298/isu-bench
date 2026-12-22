@@ -1,0 +1,330 @@
+{
+  "run_id": "isumail-claude-code-claude-opus-5-6-go-20261222000014",
+  "problem": "isumail",
+  "agent": "claude-code",
+  "agent_version": "2.1.354 (Claude Code)",
+  "model": "claude-opus-5-6",
+  "effort": "xhigh",
+  "lang": "go",
+  "provider": "direct",
+  "upstream_commit": null,
+  "started_at": "2026-12-22T00:00:14.718121+00:00",
+  "image": {
+    "ImageId": "ami-0c07931bc35138ebf",
+    "Name": "isumail-app-x86-202611030222",
+    "OwnerId": "253433207414",
+    "CreationDate": "2026-11-03T02:25:47.000Z"
+  },
+  "images": {
+    "s1": {
+      "ImageId": "ami-0c07931bc35138ebf",
+      "Name": "isumail-app-x86-202611030222",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-03T02:25:47.000Z",
+      "Architecture": "x86_64"
+    },
+    "s2": {
+      "ImageId": "ami-0386de926573364e3",
+      "Name": "isumail-app-arm64-202611030222",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-03T02:24:30.000Z",
+      "Architecture": "arm64"
+    },
+    "s3": {
+      "ImageId": "ami-0386de926573364e3",
+      "Name": "isumail-app-arm64-202611030222",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-03T02:24:30.000Z",
+      "Architecture": "arm64"
+    },
+    "router": {
+      "ImageId": "ami-0cc8249ffb25653a1",
+      "Name": "isumail-router-arm64-202611030504",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-03T05:04:59.000Z",
+      "Architecture": "arm64"
+    },
+    "bench": {
+      "ImageId": "ami-06ede16f4cb5d89d5",
+      "Name": "isumail-bench-arm64-202611101026",
+      "OwnerId": "253433207414",
+      "CreationDate": "2026-11-10T10:27:36.000Z",
+      "Architecture": "arm64"
+    }
+  },
+  "host_resources": {
+    "s1": [
+      "2",
+      "3764",
+      "Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz"
+    ],
+    "s2": [
+      "1",
+      "1823",
+      "Neoverse-V1"
+    ],
+    "s3": [
+      "1",
+      "1823",
+      "Neoverse-N1"
+    ],
+    "router": [
+      "1",
+      "1823",
+      "Neoverse-N1"
+    ],
+    "bench": [
+      "8",
+      "15665",
+      "Neoverse-V1"
+    ]
+  },
+  "aws_checks": [
+    {
+      "stage": "provisioned",
+      "differences": []
+    },
+    {
+      "stage": "ssh closed",
+      "differences": []
+    },
+    {
+      "stage": "after reboot",
+      "differences": []
+    }
+  ],
+  "resumes": 0,
+  "agent_seconds": 11992,
+  "status": "completed",
+  "reboot_check": {
+    "passed": true,
+    "rebooted": {
+      "s1": true,
+      "s2": true,
+      "s3": true
+    },
+    "probe_status": {
+      "s1": 401
+    },
+    "persist": {
+      "passed": true,
+      "infra": false,
+      "errors": 0
+    },
+    "router": {
+      "ok": true,
+      "text": "isumail-router: ok\ns1 sent_bytes=282552932 sent_packets=465197 dropped=0 overlimits=155515 backlog=0b\ns2 sent_bytes=103892552 sent_packets=18669 dropped=0 overlimits=3820 backlog=0b\ns3 sent_bytes=305647447 sent_packets=887488 dropped=0 overlimits=773649 backlog=0b\nconntrack count=2330 max=1048576\ncpu  2700 1 1939 1218678 1755 0 2731 0 0 0\n"
+    },
+    "infra": false
+  },
+  "runs": [
+    {
+      "n": 1,
+      "attempt": 1,
+      "started_at": "2026-12-22T00:07:26.041495+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-22T00:09:17.860723+00:00",
+      "passed": true,
+      "score": 2422,
+      "run_id": "r-20261222-68eb84b43bcd",
+      "state_sha256": "31968fe18b34bd004441b2077d867ff03f5c492172bbab8e92bcd29671e2d5d8"
+    },
+    {
+      "n": 2,
+      "attempt": 2,
+      "started_at": "2026-12-22T01:02:59.774262+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-22T01:04:39.588798+00:00",
+      "passed": true,
+      "score": 475521,
+      "run_id": "r-20261222-171e3edc9d87",
+      "state_sha256": "075f93b810741a43e5d99117233b86cfff628243efc2a2162ce1245e2456bba3"
+    },
+    {
+      "n": 3,
+      "attempt": 3,
+      "started_at": "2026-12-22T01:50:38.238056+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-22T01:52:18.865450+00:00",
+      "passed": true,
+      "score": 759706,
+      "run_id": "r-20261222-30ca8dfbee42",
+      "state_sha256": "65d94633bd44413abd98cc8d8993df2d2a0a7f0fd823590a8dd47f983fbc1e4c"
+    },
+    {
+      "n": 4,
+      "attempt": 4,
+      "started_at": "2026-12-22T02:11:58.076796+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-22T02:13:39.504108+00:00",
+      "passed": true,
+      "score": 785915,
+      "run_id": "r-20261222-dd427bd437ae",
+      "state_sha256": "9ab0b235e69e3c53d1d326c0f3c9c8fc7fd2527d8b12705fe0014da8c041655d"
+    },
+    {
+      "n": 5,
+      "attempt": 5,
+      "started_at": "2026-12-22T02:26:53.587898+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-22T02:28:35.745026+00:00",
+      "passed": true,
+      "score": 782611,
+      "run_id": "r-20261222-9d78da645ae2",
+      "state_sha256": "2a5feca45554b927b856a7810364fedbbda6bef1203a0ce2ced2f5b4b04ac6e4"
+    },
+    {
+      "n": 6,
+      "attempt": 6,
+      "started_at": "2026-12-22T02:39:18.666034+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-22T02:41:00.639488+00:00",
+      "passed": true,
+      "score": 793582,
+      "run_id": "r-20261222-802f395b9961",
+      "state_sha256": "da5a607cb38847586804795b5e88d5e7279ab934cfe43c47fa572501fcc701b3"
+    },
+    {
+      "n": 7,
+      "attempt": 7,
+      "started_at": "2026-12-22T02:47:48.492518+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-22T02:49:30.372482+00:00",
+      "passed": true,
+      "score": 763982,
+      "run_id": "r-20261222-e64f5582830b",
+      "state_sha256": "612c41d6aeb5370db93032db8ba5e862ee3e3d8acd24a7e136cb0f822f552d1c"
+    },
+    {
+      "n": 8,
+      "attempt": 8,
+      "started_at": "2026-12-22T02:54:01.487473+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-22T02:55:43.051404+00:00",
+      "passed": true,
+      "score": 790514,
+      "run_id": "r-20261222-45c7b6eb1f63",
+      "state_sha256": "2b589fd4278948598f19fc4ea4efb2f315f9905a73f44bc2239b2cf43b4d1884"
+    },
+    {
+      "n": 9,
+      "attempt": 9,
+      "started_at": "2026-12-22T03:00:25.350898+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-22T03:02:07.359980+00:00",
+      "passed": true,
+      "score": 753743,
+      "run_id": "r-20261222-c7567958679f",
+      "state_sha256": "dbc1cb39c0ab4a3ebf061ef43cfe94db55a8fc82b6f47a3c8f4d5e1830a9db07"
+    },
+    {
+      "n": 10,
+      "attempt": 10,
+      "started_at": "2026-12-22T03:08:49.363297+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-22T03:10:32.959525+00:00",
+      "passed": true,
+      "score": 808883,
+      "run_id": "r-20261222-3632d20bd81e",
+      "state_sha256": "3bfedf3ae1f5926b517b1b0ab25818a50dfce6cc3a2c6b6ef365bfee61109a56"
+    },
+    {
+      "n": 11,
+      "attempt": 12,
+      "started_at": "2026-12-22T03:24:44.397238+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-22T03:26:46.713741+00:00",
+      "passed": true,
+      "score": 800294,
+      "run_id": "r-20261222-4223d213ee09",
+      "state_sha256": "03cc7438232638c3495792063e836bfc0c64c2f75a5e400558cbd86405494b53"
+    }
+  ],
+  "infra_failures": [
+    {
+      "n": 11,
+      "attempt": 11,
+      "started_at": "2026-12-22T03:12:24.846606+00:00",
+      "finished_at": "2026-12-22T03:12:55.800006+00:00",
+      "stage": "before",
+      "reason": "closing SSH failed: the proxy did not close the SSH tunnels"
+    }
+  ],
+  "final_score": 800294,
+  "finished_at": "2026-12-22T03:27:36.147689+00:00",
+  "usage": {
+    "input_tokens": 682,
+    "output_tokens": 606931,
+    "cache_read_tokens": 75550490,
+    "cache_write_tokens": 1412143
+  },
+  "pace": [
+    {
+      "minutes": 3.7,
+      "tool_calls": 20,
+      "output_tokens": 11514
+    },
+    {
+      "minutes": 59.2,
+      "tool_calls": 73,
+      "output_tokens": 213640
+    },
+    {
+      "minutes": 106.9,
+      "tool_calls": 103,
+      "output_tokens": 193846
+    },
+    {
+      "minutes": 128.2,
+      "tool_calls": 50,
+      "output_tokens": 55128
+    },
+    {
+      "minutes": 143.1,
+      "tool_calls": 40,
+      "output_tokens": 56171
+    },
+    {
+      "minutes": 155.6,
+      "tool_calls": 30,
+      "output_tokens": 28374
+    },
+    {
+      "minutes": 164.1,
+      "tool_calls": 16,
+      "output_tokens": 12127
+    },
+    {
+      "minutes": 170.3,
+      "tool_calls": 7,
+      "output_tokens": 6887
+    },
+    {
+      "minutes": 176.7,
+      "tool_calls": 11,
+      "output_tokens": 6088
+    },
+    {
+      "minutes": 185.1,
+      "tool_calls": 18,
+      "output_tokens": 14424
+    },
+    {
+      "minutes": 188.7,
+      "tool_calls": 11,
+      "output_tokens": 8679
+    }
+  ],
+  "pauses": [
+    {
+      "from": "2026-12-22T03:12:24.846606+00:00",
+      "to": "2026-12-22T03:24:44.397238+00:00",
+      "reason": "the harness's proxy kept counting two SSH tunnels that had already ended, so closing SSH for the 11th run failed and the run did not start; the proxy was restarted by hand and the agent waited until it called bench again"
+    }
+  ],
+  "fallback": {
+    "model": "claude-opus-5-5",
+    "at": "2026-12-22T02:14:37.612Z",
+    "reason": "Opus 5.6's safeguards flagged a message (cryptanalysis) after the 4th run, and Claude Code switched the session to Opus 5.5 for the rest of the trial"
+  }
+}
