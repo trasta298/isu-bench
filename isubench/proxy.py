@@ -74,7 +74,10 @@ class Ssh:
             finally:
                 writer.close()
 
-        await asyncio.gather(receive(), send())
+        receiving = asyncio.create_task(receive())
+        await send()
+        # With its writer gone, a receiver waiting on the full queue would never return and the tunnel would count as open.
+        receiving.cancel()
 
     async def tunnel(self, host, reader, writer, upstream_reader, upstream_writer):
         tunnel = {'host': host, 'up': 0, 'down': 0, 'opened': time.time(), 'writers': (writer, upstream_writer)}
