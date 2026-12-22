@@ -61,6 +61,13 @@ class ClaudeCode:
                 seen.add(m.get('id'))
                 yield epoch(e['timestamp']), calls, tokens
 
+    # When a model's safeguards flag a message, the CLI moves the rest of the session to another model.
+    def fallback(self, home):
+        for log in (home / '.claude' / 'projects').rglob('*.jsonl'):
+            for e in events(log):
+                if e.get('subtype') == 'model_refusal_fallback':
+                    return {'model': e.get('fallbackModel'), 'at': e.get('timestamp'), 'reason': e.get('content')}
+
 
 class Codex:
     name = 'codex'

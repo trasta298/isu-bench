@@ -279,6 +279,9 @@ def run(problem_name, agent_name, model, effort, lang, keep=False):
             if (home / d).exists():
                 shutil.copytree(home / d, res / 'agent' / d, dirs_exist_ok=True)
         result['usage'] = adapter.usage(home)
+        fallback = adapter.fallback(home) if hasattr(adapter, 'fallback') else None
+        if fallback:
+            result['fallback'] = fallback
         result['pace'] = pace(adapter, home, result['runs'])
         (res / 'result.json').write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n')
         if auth_store and (home / adapter.auth_file).exists():
